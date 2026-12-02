@@ -1,0 +1,28 @@
+[project]
+name = "pytest-api-lab"
+version = "1.0.0"
+description = "Production-grade REST API test automation framework built with pytest + requests + jsonschema"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.32",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "jsonschema>=4.20",
+    "pytest-html>=4.1",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+markers = [
+    "smoke: critical-path tests, run on every commit and nightly CI",
+    "regression: full-coverage tests",
+    "schema: contract / JSON-schema validation tests",
+]
